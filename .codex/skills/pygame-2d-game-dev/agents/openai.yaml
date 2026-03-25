@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pygame 2D Game Dev"
+  short_description: "Build clean, extensible pygame games"
+  default_prompt: "Use $pygame-2d-game-dev to build or refine a small to medium pygame game with a clear loop, explicit state, and Rect-first collision."
