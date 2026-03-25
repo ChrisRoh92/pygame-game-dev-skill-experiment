@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Design"
+  short_description: "Design loops, balance, and progression"
+  default_prompt: "Use $game-design to shape a game concept, core loop, progression, and difficulty plan."
