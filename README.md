@@ -1,12 +1,26 @@
 # Dodge Squares
 
-Small vertical arcade game built with `pygame` for portrait-friendly gameplay and mobile-style video capture.
+Arcade survival game built with `pygame`. Dodge escalating enemy waves, grab power-ups, and chase a locally saved high score.
 
 ## Controls
 
-- `Left` / `Right`: move
-- `R`: restart after game over
-- `ESC`: quit
+- `Left` / `Right` or `A` / `D`: move
+- `Enter`: start from menu or restart after game over
+- `P`: pause / resume
+- `Esc`: quit
+
+## Features
+
+- Start menu, pause state, and dedicated game over screen
+- Three enemy behaviors:
+  - straight divers
+  - zigzag sweepers
+  - tracking hunters
+- Two power-ups:
+  - `Shield`: blocks one crash while active
+  - `Time Warp`: slows enemy movement while active
+- Difficulty scaling through tighter spawn intervals and faster enemies
+- Persistent high score saved to `highscore.json`
 
 ## Run
 
@@ -22,14 +36,13 @@ python3 -m pip install pygame
 python3 main.py
 ```
 
-## Architecture
+## Minimal Architecture
 
-- `main.py`: main loop, state handling, spawning, collision, rendering
-- `settings.py`: window, colors, sizes, speeds, and other tunables
+- `main.py`: state machine, gameplay loop, enemy and power-up updates, rendering, high score persistence
+- `settings.py`: centralized colors, speeds, spawn values, durations, and UI spacing
 
 ## What Was Kept Intentionally Simple
 
-- One explicit game loop
-- Two clear states: `PLAYING` and `GAME_OVER`
-- Rect-based player and enemy logic
-- No external assets so the game runs immediately after installing `pygame`
+- Single main loop with explicit `MENU`, `PLAYING`, `PAUSED`, and `GAME_OVER` states
+- Rect-based collision and movement
+- No external assets, so the project stays runnable immediately after installing `pygame`
